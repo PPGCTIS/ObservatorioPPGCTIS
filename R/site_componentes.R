@@ -77,6 +77,8 @@ tema_site <- function(cfg) {
 
       footer.rodape { color: #6b7570; font-size: .8rem; padding: 1.75rem 0 2.5rem; }
       footer.rodape img { height: 34px; width: auto; }
+      footer.rodape .referencias { line-height: 1.45; }
+      footer.rodape .referencias a { color: inherit; word-break: break-all; }
       footer.rodape img.ppg { width: 34px; border-radius: 50%%; }
       @media (prefers-reduced-motion: reduce) { .card-atalho { transition: none; } }
     ", cfg$cores$fundo, escura, verde))
@@ -148,7 +150,11 @@ pagina_html <- function(titulo, conteudo, paginas, atual, cfg, dados) {
             tags$img(src = "img/logo_instituicao.png", alt = "Logotipo do IFRJ"),
             span(class = "ms-2", cfg$programa$sigla, " · ", cfg$programa$instituicao)),
           span(sprintf("Dados do Currículo Lattes (CNPq), gerados em %s. Confira sempre na fonte.",
-                       format(dados$gerado_em, "%d/%m/%Y"))))))
+                       format(dados$gerado_em, "%d/%m/%Y"))),
+        if (length(cfg$referencias)) div(class = "referencias mt-3",
+          div(class = "fw-semibold mb-1", "Referências"),
+          lapply(cfg$referencias, function(r) p(class = "mb-1", r$texto, " ",
+            tags$a(href = r$link, target = "_blank", rel = "noopener", r$link)))))))
   )
 }
 

@@ -18,6 +18,13 @@ config <- list(
   # ppgctis.github.io/ObservatorioPPGCTIS. Se preenchido, build.R grava docs/CNAME; o DNS do
   # domínio precisa de um registro CNAME apontando para ppgctis.github.io.
   dominio = NULL,
+  # Referências exibidas no rodapé de todas as páginas (texto + endereço do DOI)
+  referencias = list(
+    list(texto = "Ferreira, A. de S., & Fortes, J. (2025). FerreiraAS/observatorio: 2025-08-06 (Version ed3) [Computer software]. Zenodo.",
+         link = "https://doi.org/10.5281/zenodo.16756173"),
+    list(texto = "Ferreira, A. de S., Mota, J. D. H., & Dusek, P. M. (2026). Observatório: uma plataforma que interconecta redes de informação. Revista Observatório, 12(1), a01.",
+         link = "https://doi.org/10.20873/uft.2447-4266.2026v12n1a01pt")
+  ),
   # CV sem atualização há mais de N dias recebe alerta.
   dias_cv_desatualizado = 180,
   # saida = "docs": o GitHub Pages publica a pasta docs/ do branch main
