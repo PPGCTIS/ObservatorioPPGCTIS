@@ -71,6 +71,12 @@ render_site <- function(dados, paginas = definir_paginas()) {
     destino <- file.path(saida, "img", paste0("logo_", nm, ".png"))
     if (!file.copy(cfg$logos[[nm]], destino, overwrite = TRUE)) warning("Logotipo não encontrado: ", cfg$logos[[nm]])
   }
+  # Documentos para download (PDFs etc.) guardados em www/arquivos/ -> docs/arquivos/
+  docs_www <- list.files("www/arquivos", full.names = TRUE)
+  if (length(docs_www)) {
+    dir.create(file.path(saida, "arquivos"), showWarnings = FALSE)
+    file.copy(docs_www, file.path(saida, "arquivos"), overwrite = TRUE)
+  }
   salvar <- function(arquivo, titulo, conteudo) {
     pg <- pagina_html(titulo, conteudo, paginas, arquivo, cfg, dados)
     htmltools::save_html(pg, file.path(saida, arquivo), libdir = "lib")

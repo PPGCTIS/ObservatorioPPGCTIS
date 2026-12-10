@@ -106,7 +106,7 @@ r_links <- function(id, origem, grupo = NULL) function(dados) {
   df <- utils::read.csv(arq, encoding = "UTF-8", check.names = FALSE, colClasses = "character")
   names(df)[1:3] <- c("titulo", "link", "descricao")
   if (!is.null(grupo)) df <- df[df[["Grupo"]] %in% grupo, , drop = FALSE]
-  df <- df[grepl("^https://", df$link), , drop = FALSE]
+  df <- df[grepl("^(https://|arquivos/)", df$link), , drop = FALSE]
   if (!nrow(df)) return(sec_manual(id, origem)(dados))
   itens <- lapply(seq_len(nrow(df)), function(i)
     tags$a(class = "list-group-item list-group-item-action d-flex gap-3 align-items-start",
@@ -186,7 +186,7 @@ definir_paginas <- function() {
       secao("Orientação e corpo docente", M("orientacao_normas", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
       secao("Processo seletivo para ingresso", M("processo_seletivo", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
       secao("Bolsas de estudo", M("bolsas", "Secretaria / agências de fomento")),
-      secao("Calendários", M("calendarios", "Secretaria do programa")),
+      secao("Calendários", M("calendarios", "Portaria IFRJ nº 238/2026-GR, calendário acadêmico de referência da pós-graduação 2027")),
       secao("Turmas", M("turmas", "Plataforma Sucupira (coleta: discentes)")),
       secao("Convênios institucionais", M("convenios", "Pró-reitoria / secretaria")),
       secao("Cooperação entre instituições", M("cooperacao", "Informação da coordenação do programa")),
