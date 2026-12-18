@@ -74,14 +74,11 @@ classificar_orientacao <- function(secao) {
 #' Remove duplicatas: o mesmo item listado em duas seções do mesmo CV
 #' (ex.: "Produtos tecnológicos" em Produção técnica e em Inovação) ou
 #' coautoria entre docentes do programa. Chave: DOI, ou título+ano+aba.
+#' O mesmo trabalho apresentado em dois eventos no mesmo ano conta uma vez só.
 deduplicar_producao <- function(prod) {
   if (!nrow(prod)) return(prod)
-  # Apresentações: o mesmo trabalho apresentado em dois eventos no mesmo ano
-  # são itens distintos no Lattes; a natureza ("Congresso", "Simpósio") os separa.
-  evento <- ifelse(prod$aba == "apresentacao_trabalho" & !is.na(prod$natureza),
-                   normalizar_titulo(prod$natureza), "")
   chave <- ifelse(!is.na(prod$doi), tolower(prod$doi),
-                  paste(prod$aba, prod$ano, normalizar_titulo(prod$titulo), evento))
+                  paste(prod$aba, prod$ano, normalizar_titulo(prod$titulo)))
   docentes <- tapply(prod$docente, chave, function(x) paste(sort(unique(x)), collapse = "; "))
   prod <- prod[!duplicated(chave), , drop = FALSE]
   prod$docentes_programa <- unname(docentes[chave[!duplicated(chave)]])

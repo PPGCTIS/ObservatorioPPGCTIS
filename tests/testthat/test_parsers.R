@@ -111,11 +111,11 @@ test_that("página pública: banca de trabalho e comissão julgadora", {
   expect_equal(b$instituicao, "Sociedade Brasileira de Gerontecnologia"); expect_equal(b$ano, 2022L)
 })
 
-test_that("apresentações do mesmo trabalho em eventos diferentes não são fundidas", {
+test_that("o mesmo trabalho apresentado em dois eventos no mesmo ano conta uma vez", {
   p <- data.frame(docente = c("A", "A", "B"), doi = NA, aba = "apresentacao_trabalho", ano = 2024L,
                   titulo = "Mesmo trabalho", natureza = c("Apresentação de Trabalho/Congresso",
                   "Apresentação de Trabalho/Simpósio", "Apresentação de Trabalho/Congresso"))
   d <- deduplicar_producao(p)
-  expect_equal(nrow(d), 2L)
-  expect_equal(d$docentes_programa[1], "A; B")
+  expect_equal(nrow(d), 1L)
+  expect_equal(d$docentes_programa, "A; B")
 })
