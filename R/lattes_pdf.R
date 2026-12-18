@@ -113,9 +113,12 @@ parse_referencia <- function(texto, nomes_citacao = character()) {
   sr <- separar_referencias(texto)
   p <- sr$principal
   natureza <- NA_character_
-  m <- regmatches(p, regexpr("\\(([^()]+)\\)\\s*$", p))
-  if (length(m)) natureza <- gsub("^\\(|\\)$", "", trimws(m))
-  sem_nat <- if (!is.na(natureza)) squish(sub("\\(([^()]+)\\)\\s*$", "", p)) else p
+  # A página pública do Lattes fecha a natureza com ponto: "... 2023. (Congresso)."
+  m <- regmatches(p, regexpr("\\(([^()]+)\\)\\.?\\s*$", p))
+  if (length(m)) natureza <- gsub("^\\(|\\)\\.?$", "", trimws(m))
+  sem_nat <- if (!is.na(natureza)) squish(sub("\\(([^()]+)\\)\\.?\\s*$", "", p)) else p
+  # Redes sociais/sites na página pública: "Título. 2021; Tema: X." (o ";" confundiria os autores)
+  sem_nat <- sub(";\\s*Tema:.*$", "", sem_nat)
   sa <- separar_autores(sem_nat, nomes_citacao)
   resto <- sa$resto
   veiculo <- NA_character_
@@ -126,6 +129,8 @@ parse_referencia <- function(texto, nomes_citacao = character()) {
     # Capítulo / anais: "Título In: Livro ou Evento, ed.1. Cidade: Editora, 2025"
     titulo <- sub(" In: .*$", "", resto)
     veiculo <- sub("^.*? In: ", "", resto)
+    # "In: Fulano. (Org.). Nome do livro. 1ed. ..." -> o veículo é o livro, não o organizador
+    veiculo <- sub("^.{0,200}?\\((Orgs?|Eds?|Coords?)\\.?\\)\\.?\\s*", "", veiculo)
     veiculo <- sub("(, ed\\.|\\. ).*$", "", veiculo)
   } else if (pv > 0) {
     # Periódico: "Título. Revista. , v.30, p.1, 2026." -> último ". " antes de "v."
@@ -138,10 +143,21 @@ parse_referencia <- function(texto, nomes_citacao = character()) {
     } else titulo <- antes
   } else {
     titulo <- sub("[.[:space:]]*,\\s*(19|20)\\d{2}(\\..*)?$", "", resto)
+    # Página pública: "Título. 2023." / "Título. 2021; Tema: ..." / "Título. 2020, Brasil. Patente: ..."
+    titulo <- sub("\\.+\\s+(19|20)\\d{2}(\\s*[.;,].*)?$", "", titulo)
+  }
+  # Página pública: o último autor termina em " . " ("ZAITSEV, V. . Título")
+  titulo <- sub("^[.;,[:space:]]+", "", titulo)
+  # Organizadores: "ROCHA, J. A. (Org.) . Título" -> "(Org.)" volta para os autores
+  autores <- sa$autores
+  rx_org <- "^\\((Orgs?|Eds?|Coords?)\\.?\\)\\s*\\.?\\s*"
+  if (grepl(rx_org, titulo)) {
+    autores <- squish(paste(autores, regmatches(titulo, regexpr("^\\([^()]*\\)", titulo))))
+    titulo <- sub(rx_org, "", titulo)
   }
   titulo <- sub("[.[:space:]]+$", "", titulo)
   data.frame(
-    autores = sa$autores, titulo = squish(sub("[.]$", "", titulo)),
+    autores = autores, titulo = squish(sub("[.]$", "", titulo)),
     veiculo = squish(veiculo), ano = extrair_ano(p),
     natureza = natureza, doi = extrair_doi(texto), url = extrair_url(sr$refs),
     idioma = sub("^\\s*([^.]+)\\..*$", "\\1", sr$refs),
@@ -172,15 +188,45 @@ parse_banca <- function(texto) {
   sr <- separar_referencias(texto)
   p <- sr$principal
   rx <- "^(.*?)\\.?\\s*Participação em banca de (.+?)\\.\\s+(.+),\\s*((?:19|20)\\d{2})\\.\\s*(.*)$"
-  ok <- grepl(rx, p, perl = TRUE)
-  cauda <- ifelse(ok, sub(rx, "\\5", p, perl = TRUE), "")
+  # Página pública: "... Participação em banca de ALUNO. Título. 2024. Dissertação (Mestrado em X) - Instituição."
+  # (às vezes sem espaço entre o nome e o título: "de Fulana Silva.Título")
+  rx_web <- "^(.*?)\\.?\\s*Participação em banca de (.+?)\\.(?:\\s+|(?=[\\p{Lu}\"“]))(.+?)\\.?\\s+((?:19|20)\\d{2})\\.\\s*(.*)$"
+  ok_pdf <- grepl(rx, p, perl = TRUE)
+  ok_web <- !ok_pdf & grepl(rx_web, p, perl = TRUE)
+  ok <- ok_pdf | ok_web
+  r <- ifelse(ok_web, rx_web, rx)
+  parte <- function(k) ifelse(ok, mapply(function(x, re) sub(re, k, x, perl = TRUE), p, r, USE.NAMES = FALSE), NA)
+  cauda <- ifelse(ok, parte("\\5"), "")
+  # PDF: "(Curso) Instituição"; página pública: "Dissertação (Mestrado em Curso) - Instituição"
   curso <- ifelse(grepl("^\\(", cauda), sub("^\\(([^()]+)\\).*$", "\\1", cauda), NA)
-  inst <- squish(sub("\\.$", "", sub("^\\([^()]*\\)\\s*", "", cauda)))
+  par_web <- regmatches(cauda, regexpr("\\(([^()]|\\([^()]*\\))+\\)", cauda))
+  curso_web <- rep(NA_character_, length(cauda))
+  tem_par <- regexpr("\\(([^()]|\\([^()]*\\))+\\)", cauda) > 0
+  curso_web[tem_par] <- sub("^[[:alpha:]/]+\\s+em\\s+", "", gsub("^\\(|\\)$", "", par_web))
+  curso <- ifelse(ok_web, curso_web, curso)
+  inst <- ifelse(ok_web, ifelse(grepl(" - ", cauda), sub("^.*?\\) - ", "", cauda), ""),
+                 sub("^\\([^()]*\\)\\s*", "", cauda))
+  inst <- squish(sub("\\.$", "", inst))
+  titulo <- ifelse(ok, squish(parte("\\3")), squish(sub(",\\s*(19|20)\\d{2}\\..*$", "", p)))
+  membros <- ifelse(ok, squish(parte("\\1")), NA)
+  aluno <- ifelse(ok, squish(parte("\\2")), NA)
+  ano <- ifelse(ok, as.integer(parte("\\4")), extrair_ano(p))
+  # Comissão julgadora na página pública: "AUTORES. Título. 2024. Instituição."
+  rx_com <- "^(.+?)\\.*\\s+((?:19|20)\\d{2})\\.\\s*(.*)$"
+  com <- which(!ok & grepl("\\.\\s+(19|20)\\d{2}\\.(\\s|$)", p))
+  for (i in com) {
+    sa <- separar_autores(p[i])
+    if (!sa$ok || !grepl(rx_com, sa$resto, perl = TRUE)) next
+    membros[i] <- sa$autores
+    titulo[i] <- squish(sub("[.[:space:]]+$", "", sub(rx_com, "\\1", sa$resto, perl = TRUE)))
+    i_inst <- squish(sub("\\.$", "", sub(rx_com, "\\3", sa$resto, perl = TRUE)))
+    inst[i] <- i_inst
+    ano[i] <- as.integer(sub(rx_com, "\\2", sa$resto, perl = TRUE))
+    ok[i] <- TRUE
+  }
   data.frame(
-    membros = ifelse(ok, squish(sub(rx, "\\1", p, perl = TRUE)), NA),
-    aluno = ifelse(ok, squish(sub(rx, "\\2", p, perl = TRUE)), NA),
-    titulo = ifelse(ok, squish(sub(rx, "\\3", p, perl = TRUE)), squish(sub(",\\s*(19|20)\\d{2}\\..*$", "", p))),
-    ano = ifelse(ok, as.integer(sub(rx, "\\4", p, perl = TRUE)), extrair_ano(p)),
+    membros = membros,
+    aluno = aluno, titulo = titulo, ano = ano,
     curso = curso, instituicao = ifelse(nzchar(inst), inst, NA),
     revisar = !ok, stringsAsFactors = FALSE)
 }

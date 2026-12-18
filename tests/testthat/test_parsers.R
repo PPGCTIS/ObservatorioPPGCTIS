@@ -78,3 +78,44 @@ test_that("natureza de projeto do PDF e da página pública vira a mesma categor
                c("Pesquisa", "Pesquisa", "Extensão", "Extensão", "Desenvolvimento",
                  "Desenvolvimento", "Ensino", "Outra", NA, NA))
 })
+
+test_that("página pública: título sem ponto inicial, sem ano e com natureza", {
+  r <- parse_referencia("CARNEIRO, D. S. F. ; PONTE, C.G. ; ZAITSEV, V. . Pharmacological evaluation of new oximes.. 2025. (Apresentação de Trabalho/Congresso).")
+  expect_equal(r$titulo, "Pharmacological evaluation of new oximes")
+  expect_equal(r$natureza, "Apresentação de Trabalho/Congresso")
+  # ".." antes do ano fecha o título, não os autores
+  r <- parse_referencia("PONTE, CRISTIANO. II Congresso de Fisiologia e Patologia - Comissão Científica.. 2023. (Congresso).")
+  expect_equal(r$autores, "PONTE, CRISTIANO")
+  expect_equal(r$titulo, "II Congresso de Fisiologia e Patologia - Comissão Científica")
+  # Redes sociais: o ";" de "Tema:" não é separador de autores
+  r <- parse_referencia("ASSIS, MARCIA R.; OLIVEIRA, D. M. . Tutora da Liga Acadêmica (LATHop) do IFRJ. 2021; Tema: Liga Acadêmica. (Rede social).")
+  expect_equal(r$titulo, "Tutora da Liga Acadêmica (LATHop) do IFRJ")
+  expect_equal(r$ano, 2021L)
+  # Organizadores e veículo de capítulo
+  r <- parse_referencia("SAYÃO, M.N. (Org.) ; SOUZA, Israel (Org.) . Luz, câmera, extensão em ação. 1. ed. Rio de Janeiro: autografia, 2022.")
+  expect_match(r$titulo, "^Luz, câmera")
+  expect_match(r$autores, "\\(Org\\.\\)$")
+  r <- parse_referencia("BERNARDO, L. D.; RAYMUNDO, T. M. . Lazer. In: Sociedade Brasileira de Gerontecnologia. (Org.). Tratado Brasileiro de Gerontecnologia. 1ed.Curitiba: Ás editorial, 2026, v. 1, p. 209-228.")
+  expect_equal(r$veiculo, "Tratado Brasileiro de Gerontecnologia")
+})
+
+test_that("página pública: banca de trabalho e comissão julgadora", {
+  b <- parse_banca("CAMILO, L. M.. Participação em banca de Ana Carolina Rodriguez. DETECÇÃO PRECOCE. 2019. Dissertação (Mestrado em Medicina (Cardiologia)) - Universidade Federal do Rio de Janeiro.")
+  expect_equal(b$aluno, "Ana Carolina Rodriguez"); expect_equal(b$titulo, "DETECÇÃO PRECOCE")
+  expect_equal(b$ano, 2019L); expect_equal(b$curso, "Medicina (Cardiologia)")
+  expect_equal(b$instituicao, "Universidade Federal do Rio de Janeiro"); expect_false(b$revisar)
+  b <- parse_banca("Participação em banca de NATHÁLIA DUARTE ALMEIDA.APRENDIZAGEM SOBRE A DPOC. 2020. Trabalho de Conclusão de Curso (Graduação em Fisioterapia) - UFRJ.")
+  expect_equal(b$aluno, "NATHÁLIA DUARTE ALMEIDA"); expect_equal(b$titulo, "APRENDIZAGEM SOBRE A DPOC")
+  b <- parse_banca("BERNARDO, L. D.. Avaliação de Trabalhos Científicos do IV Congresso. 2022. Sociedade Brasileira de Gerontecnologia.")
+  expect_equal(b$titulo, "Avaliação de Trabalhos Científicos do IV Congresso")
+  expect_equal(b$instituicao, "Sociedade Brasileira de Gerontecnologia"); expect_equal(b$ano, 2022L)
+})
+
+test_that("apresentações do mesmo trabalho em eventos diferentes não são fundidas", {
+  p <- data.frame(docente = c("A", "A", "B"), doi = NA, aba = "apresentacao_trabalho", ano = 2024L,
+                  titulo = "Mesmo trabalho", natureza = c("Apresentação de Trabalho/Congresso",
+                  "Apresentação de Trabalho/Simpósio", "Apresentação de Trabalho/Congresso"))
+  d <- deduplicar_producao(p)
+  expect_equal(nrow(d), 2L)
+  expect_equal(d$docentes_programa[1], "A; B")
+})
