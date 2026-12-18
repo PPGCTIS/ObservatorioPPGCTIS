@@ -82,7 +82,11 @@ separar_autores <- function(texto, nomes_citacao = character()) {
                   resto = squish(sub("^\\.+", "", substring(texto, fim + 1))), ok = TRUE))
     }
   }
-  if (pos_dd > 0 && pos_dd > ult_pv && (pos_dd - ult_pv) < 80) {
+  # ".." só fecha os autores se depois dele vier o título; na página pública
+  # "Título.. 2023. ..." o ".." fecha o título e o que segue é o ano.
+  so_ano_depois <- pos_dd > 0 &&
+    grepl("^\\s*(19|20)\\d{2}([.,;]|\\s*$)", substring(texto, pos_dd + 2))
+  if (pos_dd > 0 && pos_dd > ult_pv && (pos_dd - ult_pv) < 80 && !so_ano_depois) {
     fim <- pos_dd
   } else {
     cands <- gregexpr("\\. (?![A-Z]\\.)", resto, perl = TRUE)[[1]]

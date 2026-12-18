@@ -74,6 +74,7 @@ classificar_orientacao <- function(secao) {
 #' Remove duplicatas: o mesmo item listado em duas seções do mesmo CV
 #' (ex.: "Produtos tecnológicos" em Produção técnica e em Inovação) ou
 #' coautoria entre docentes do programa. Chave: DOI, ou título+ano+aba.
+#' O mesmo trabalho apresentado em dois eventos no mesmo ano conta uma vez só.
 deduplicar_producao <- function(prod) {
   if (!nrow(prod)) return(prod)
   chave <- ifelse(!is.na(prod$doi), tolower(prod$doi),
