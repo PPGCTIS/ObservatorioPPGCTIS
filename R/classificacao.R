@@ -140,3 +140,19 @@ anotar_cobertura <- function(cob) {
   cob$exibido <- !is.na(destino) & !grepl("^Não exibido", destino)
   cob
 }
+
+# ---- Natureza dos projetos ----
+# O PDF completo do Lattes traz a natureza pelo título da seção ("Projetos de
+# pesquisa", "Projeto de extensão"); a página pública traz o campo
+# "Natureza: Pesquisa." Ambos viram uma categoria única.
+naturezas_projeto <- c("Pesquisa", "Extensão", "Desenvolvimento", "Ensino", "Outra")
+
+normalizar_natureza_projeto <- function(x) {
+  x <- tolower(ifelse(is.na(x), "", x))
+  padroes <- c(
+    pesquisa = "Pesquisa", "extens" = "Extensão", desenvolvimento = "Desenvolvimento",
+    ensino = "Ensino", "outr" = "Outra")
+  out <- rep(NA_character_, length(x))
+  for (k in names(padroes)) out[is.na(out) & grepl(k, x, fixed = TRUE)] <- padroes[[k]]
+  out
+}

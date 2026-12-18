@@ -118,10 +118,10 @@ r_links <- function(id, origem, grupo = NULL) function(dados) {
        n = nrow(df))
 }
 
-r_projetos <- function(natureza_rx) function(dados) {
+r_projetos <- function(naturezas) function(dados) {
   pj <- dados$projetos
   if (nrow(pj)) {
-    pj <- pj[grepl(natureza_rx, pj$natureza), , drop = FALSE]
+    pj <- pj[pj$natureza %in% naturezas, , drop = FALSE]
     pj$periodo <- paste(pj$inicio, "–", ifelse(is.na(pj$fim), "atual", pj$fim))
     pj$situacao_fmt <- ifelse(is.na(pj$fim), badge("em andamento", "info"), badge("concluído", "success"))
   }
@@ -175,7 +175,7 @@ definir_paginas <- function() {
       secao("Dados básicos do programa", M("area_avaliacao", "Plataforma Sucupira (CAPES), dados básicos do programa")),
       secao("Área de concentração", M("area_concentracao", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
       secao("Linhas de pesquisa", r_linhas),
-      secao("Projetos de pesquisa", r_projetos("pesquisa")),
+      secao("Projetos de pesquisa", r_projetos("Pesquisa")),
       secao("Agendas de pesquisa", M("agendas", "Projeto Pedagógico do Curso (PPC)")),
       secao("Financiadores", r_financiadores),
       secao("Infraestrutura", M("infraestrutura", "Proposta enviada à CAPES (APCN, rev. 07/06/2023)")),
@@ -241,8 +241,9 @@ definir_paginas <- function() {
       secao("TCC de graduação", sec_orientacoes("tcc", so_programa = FALSE), novo = TRUE),
       secao("Orientações em outros programas", sec_orientacoes(c("mestrado", "doutorado", "especializacao"), so_programa = FALSE, fora_do_programa = TRUE), novo = TRUE),
       secao("Outras orientações", sec_orientacoes("outra", so_programa = FALSE), novo = TRUE),
-      secao("Projetos de extensão", r_projetos("extensão"), novo = TRUE),
-      secao("Projetos de desenvolvimento tecnológico", r_projetos("desenvolvimento"), novo = TRUE),
+      secao("Projetos de extensão", r_projetos("Extensão"), novo = TRUE),
+      secao("Projetos de desenvolvimento tecnológico", r_projetos("Desenvolvimento"), novo = TRUE),
+      secao("Projetos de ensino e outros", r_projetos(c("Ensino", "Outra")), novo = TRUE),
       secao("Participação em eventos", r_eventos, novo = TRUE),
       secao("Comissões julgadoras", r_bancas("comissao"), novo = TRUE),
       secao("Revisão de periódicos", r_simples("revisor_periodico", c("periodico", "inicio", "docente"), c("Periódico", "Desde", "Docente"), "Currículo Lattes.", "inicio"), novo = TRUE),

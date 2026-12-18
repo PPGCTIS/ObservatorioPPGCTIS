@@ -70,3 +70,11 @@ test_that("PDF de exemplo: nenhum item perdido", {
   expect_equal(sum(x$producao$secao == "Artigos completos publicados em periódicos"), 86)
   expect_false(any(c("endereco", "telefone", "nascimento") %in% unlist(lapply(x, names))))
 })
+
+test_that("natureza de projeto do PDF e da página pública vira a mesma categoria", {
+  x <- c("Projetos de pesquisa", "Pesquisa.", "Projeto de extensão", "Extensão.",
+         "Projetos de desenvolvimento tecnológico", "Desenvolvimento.", "Ensino.", "Outra.", "", NA)
+  expect_equal(normalizar_natureza_projeto(x),
+               c("Pesquisa", "Pesquisa", "Extensão", "Extensão", "Desenvolvimento",
+                 "Desenvolvimento", "Ensino", "Outra", NA, NA))
+})

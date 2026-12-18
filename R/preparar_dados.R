@@ -30,6 +30,10 @@ preparar_dados <- function(cfg) {
   if (!is.null(p$fim))    prod <- prod[is.na(prod$ano) | prod$ano <= p$fim, ]
   dados$producao <- prod[order(-prod$ano, prod$titulo), ]
 
+  # ---- Projetos ----
+  if (!is.null(dados$projetos) && nrow(dados$projetos))
+    dados$projetos$natureza <- normalizar_natureza_projeto(dados$projetos$natureza)
+
   # ---- Orientações ----
   ori <- dados$orientacoes
   if (nrow(ori)) {
