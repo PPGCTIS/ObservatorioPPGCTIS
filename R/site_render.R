@@ -26,6 +26,8 @@ render_inicio <- function(paginas, dados) {
   cfg <- dados$config; p <- dados$producao; o <- dados$orientacoes; st <- dados$status
   vb <- function(titulo, valor, ic, tema = "primary") bslib::value_box(title = titulo, value = valor,
     showcase = icone(ic), theme = tema)
+  resumo <- resumo_por_ano(dados)
+  ind <- indicadores_periodo(resumo)
   problemas <- sum(!grepl("^completo", st$status) | st$desatualizado)
   atalhos <- lapply(Filter(function(pg) !isTRUE(pg$sem_menu) || pg$arquivo == "atualizacao.html", paginas), function(pg) {
     n_sec <- length(pg$secoes)
@@ -39,14 +41,15 @@ render_inicio <- function(paginas, dados) {
     div(class = "hero",
       div(class = "sobre", cfg$programa$instituicao, " · ", cfg$programa$nivel),
       h1(cfg$programa$nome)),
+    filtro_periodo_ui(resumo),
     div(class = "row g-3",
-      div(class = "col-6 col-lg-3", stat(sum(p$aba == "artigo_periodico"), "Artigos em periódicos", "newspaper", "#1e7a3c")),
-      div(class = "col-6 col-lg-3", stat(sum(p$grupo == "tecnica"), "Produções técnicas", "screwdriver-wrench", "#c07a12")),
-      div(class = "col-6 col-lg-3", stat(if (nrow(o)) sum(o$do_programa & o$nivel == "mestrado") else 0, "Dissertações orientadas", "graduation-cap", "#2f6f8f")),
-      div(class = "col-6 col-lg-3", stat(sum(is.na(dados$projetos$fim)), "Projetos em andamento", "flask", "#b23b3b"))),
+      div(class = "col-6 col-lg-3", stat(ind$artigos, "Artigos em periódicos", "newspaper", "#1e7a3c", "artigos")),
+      div(class = "col-6 col-lg-3", stat(ind$tecnica, "Produções técnicas", "screwdriver-wrench", "#c07a12", "tecnica")),
+      div(class = "col-6 col-lg-3", stat(ind$dissertacoes, "Dissertações orientadas", "graduation-cap", "#2f6f8f", "dissertacoes")),
+      div(class = "col-6 col-lg-3", stat(ind$projetos, "Projetos em andamento", "flask", "#b23b3b", "projetos"))),
     div(class = "row g-3 mt-1",
       div(class = "col-lg-8", bslib::card(class = "h-100", bslib::card_header("Produção por ano"),
-        bslib::card_body(grafico_producao_anual(p)))),
+        bslib::card_body(div(id = "grafico-producao", grafico_producao_anual(p))))),
       div(class = "col-lg-4", bslib::card(class = "h-100", bslib::card_header("Situação dos currículos"),
         bslib::card_body(
           if (problemas == 0) aviso("Todos os currículos estão completos e atualizados.", "success", "circle-check")
@@ -57,7 +60,8 @@ render_inicio <- function(paginas, dados) {
                          if (st$desatualizado[i]) HTML(badge("CV desatualizado", "warning")))))),
           tags$a(href = "atualizacao.html", class = "btn btn-outline-primary btn-sm", "Ver detalhes"))))),
     h2(class = "h6 text-uppercase text-body-secondary fw-semibold mt-5 mb-3", "Explorar o observatório"),
-    div(class = "row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3", atalhos)
+    div(class = "row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3", atalhos),
+    filtro_periodo_script(resumo)
   )
 }
 

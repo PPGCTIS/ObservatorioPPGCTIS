@@ -526,9 +526,42 @@
       </div>
       <h1>Programa de Pós-Graduação em Ciência, Tecnologia e Inovação em Saúde</h1>
     </div>
+    <div class="filtro-periodo card mb-3" role="search" aria-label="Filtrar o painel por período">
+      <div class="card-body d-flex flex-wrap align-items-center gap-2 py-2">
+        <span class="fw-semibold small me-1">
+          <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M152 24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H64C28.7 64 0 92.7 0 128v16 48V448c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V192 144 128c0-35.3-28.7-64-64-64H344V24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H152V24zM48 192H400V448c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V192z"/></svg>
+           Período
+        </span>
+        <label class="visually-hidden" for="periodo-de">Ano inicial</label>
+        <select id="periodo-de" class="form-select form-select-sm w-auto">
+          <option value="2021" selected>2021</option>
+          <option value="2022">2022</option>
+          <option value="2023">2023</option>
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+          <option value="2026">2026</option>
+        </select>
+        <span class="small text-body-secondary">a</span>
+        <label class="visually-hidden" for="periodo-ate">Ano final</label>
+        <select id="periodo-ate" class="form-select form-select-sm w-auto">
+          <option value="2021">2021</option>
+          <option value="2022">2022</option>
+          <option value="2023">2023</option>
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+          <option value="2026" selected>2026</option>
+        </select>
+        <div class="d-flex flex-wrap gap-1 ms-lg-2" role="group" aria-label="Atalhos de período">
+          <button type="button" class="btn btn-sm btn-outline-primary" data-de="2021" data-ate="2026">Todo o período</button>
+          <button type="button" class="btn btn-sm btn-outline-primary" data-de="2021" data-ate="2024" title="Quadriênio de avaliação da CAPES">Quadriênio 2021–2024</button>
+          <button type="button" class="btn btn-sm btn-outline-primary" data-de="2025" data-ate="2026" title="Quadriênio de avaliação da CAPES">Quadriênio 2025–2028</button>
+        </div>
+        <div id="periodo-resumo" class="small text-body-secondary ms-lg-auto" aria-live="polite">Mostrando 2021–2026 · 2026 ainda em curso (dados parciais)</div>
+      </div>
+    </div>
     <div class="row g-3">
       <div class="col-6 col-lg-3">
-        <div class="stat">
+        <div class="stat" data-indicador="artigos">
           <div class="ic" style="background:#1e7a3c1a;color:#1e7a3c;"><svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M168 80c-13.3 0-24 10.7-24 24V408c0 8.4-1.4 16.5-4.1 24H440c13.3 0 24-10.7 24-24V104c0-13.3-10.7-24-24-24H168zM72 480c-39.8 0-72-32.2-72-72V112C0 98.7 10.7 88 24 88s24 10.7 24 24V408c0 13.3 10.7 24 24 24s24-10.7 24-24V104c0-39.8 32.2-72 72-72H440c39.8 0 72 32.2 72 72V408c0 39.8-32.2 72-72 72H72zM176 136c0-13.3 10.7-24 24-24h96c13.3 0 24 10.7 24 24v80c0 13.3-10.7 24-24 24H200c-13.3 0-24-10.7-24-24V136zm200-24h32c13.3 0 24 10.7 24 24s-10.7 24-24 24H376c-13.3 0-24-10.7-24-24s10.7-24 24-24zm0 80h32c13.3 0 24 10.7 24 24s-10.7 24-24 24H376c-13.3 0-24-10.7-24-24s10.7-24 24-24zM200 272H408c13.3 0 24 10.7 24 24s-10.7 24-24 24H200c-13.3 0-24-10.7-24-24s10.7-24 24-24zm0 80H408c13.3 0 24 10.7 24 24s-10.7 24-24 24H200c-13.3 0-24-10.7-24-24s10.7-24 24-24z"/></svg></div>
           <div>
             <div class="num">176</div>
@@ -537,7 +570,7 @@
         </div>
       </div>
       <div class="col-6 col-lg-3">
-        <div class="stat">
+        <div class="stat" data-indicador="tecnica">
           <div class="ic" style="background:#c07a121a;color:#c07a12;"><svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M78.6 5C69.1-2.4 55.6-1.5 47 7L7 47c-8.5 8.5-9.4 22-2.1 31.6l80 104c4.5 5.9 11.6 9.4 19 9.4h54.1l109 109c-14.7 29-10 65.4 14.3 89.6l112 112c12.5 12.5 32.8 12.5 45.3 0l64-64c12.5-12.5 12.5-32.8 0-45.3l-112-112c-24.2-24.2-60.6-29-89.6-14.3l-109-109V104c0-7.5-3.5-14.5-9.4-19L78.6 5zM19.9 396.1C7.2 408.8 0 426.1 0 444.1C0 481.6 30.4 512 67.9 512c18 0 35.3-7.2 48-19.9L233.7 374.3c-7.8-20.9-9-43.6-3.6-65.1l-61.7-61.7L19.9 396.1zM512 144c0-10.5-1.1-20.7-3.2-30.5c-2.4-11.2-16.1-14.1-24.2-6l-63.9 63.9c-3 3-7.1 4.7-11.3 4.7H352c-8.8 0-16-7.2-16-16V102.6c0-4.2 1.7-8.3 4.7-11.3l63.9-63.9c8.1-8.1 5.2-21.8-6-24.2C388.7 1.1 378.5 0 368 0C288.5 0 224 64.5 224 144l0 .8 85.3 85.3c36-9.1 75.8 .5 104 28.7L429 274.5c49-23 83-72.8 83-130.5zM56 432a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/></svg></div>
           <div>
             <div class="num">389</div>
@@ -546,7 +579,7 @@
         </div>
       </div>
       <div class="col-6 col-lg-3">
-        <div class="stat">
+        <div class="stat" data-indicador="dissertacoes">
           <div class="ic" style="background:#2f6f8f1a;color:#2f6f8f;"><svg aria-hidden="true" role="img" viewBox="0 0 640 512" style="height:1em;width:1.25em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9v28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5V291.9c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"/></svg></div>
           <div>
             <div class="num">21</div>
@@ -555,10 +588,10 @@
         </div>
       </div>
       <div class="col-6 col-lg-3">
-        <div class="stat">
+        <div class="stat" data-indicador="projetos">
           <div class="ic" style="background:#b23b3b1a;color:#b23b3b;"><svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M288 0H160 128C110.3 0 96 14.3 96 32s14.3 32 32 32V196.8c0 11.8-3.3 23.5-9.5 33.5L10.3 406.2C3.6 417.2 0 429.7 0 442.6C0 480.9 31.1 512 69.4 512H378.6c38.3 0 69.4-31.1 69.4-69.4c0-12.8-3.6-25.4-10.3-36.4L329.5 230.4c-6.2-10.1-9.5-21.7-9.5-33.5V64c17.7 0 32-14.3 32-32s-14.3-32-32-32H288zM192 196.8V64h64V196.8c0 23.7 6.6 46.9 19 67.1L309.5 320h-171L173 263.9c12.4-20.2 19-43.4 19-67.1z"/></svg></div>
           <div>
-            <div class="num">85</div>
+            <div class="num">81</div>
             <div class="rot">Projetos em andamento</div>
           </div>
         </div>
@@ -569,8 +602,10 @@
         <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container h-100" data-bslib-card-init data-require-bs-caller="card()" data-require-bs-version="5">
           <div class="card-header">Produção por ano</div>
           <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
-            <div id="htmlwidget-6d23bfa265cf9d8f055f" style="width:100%;height:320px;" class="plotly html-widget"></div>
-            <script type="application/json" data-for="htmlwidget-6d23bfa265cf9d8f055f">{"x":{"visdat":{"1e97b384a03":["function () ","plotlyVisDat"]},"cur_data":"1e97b384a03","attrs":{"1e97b384a03":{"x":{},"y":{},"hovertemplate":"%{x}: %{y}<extra>%{fullData.name}<\/extra>","color":{},"colors":["#1e7a3c","#e09f3e"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":320,"margin":{"b":40,"l":60,"t":10,"r":10},"barmode":"stack","xaxis":{"domain":[0,1],"automargin":true,"title":"","type":"category","categoryorder":"array","categoryarray":["2021","2022","2023","2024","2025","2026"]},"yaxis":{"domain":[0,1],"automargin":true,"title":"Produções"},"legend":{"orientation":"h","y":1.1499999999999999},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"locale":"pt-BR","displayModeBar":false},"data":[{"x":["2021","2022","2023","2024","2025","2026"],"y":[86,64,65,76,98,19],"hovertemplate":["%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>"],"type":"bar","name":"Bibliográfica","marker":{"color":"rgba(30,122,60,1)","line":{"color":"rgba(30,122,60,1)"}},"textfont":{"color":"rgba(30,122,60,1)"},"error_y":{"color":"rgba(30,122,60,1)"},"error_x":{"color":"rgba(30,122,60,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2021","2022","2023","2024","2025","2026"],"y":[68,75,97,89,50,10],"hovertemplate":["%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>"],"type":"bar","name":"Técnica","marker":{"color":"rgba(224,159,62,1)","line":{"color":"rgba(224,159,62,1)"}},"textfont":{"color":"rgba(224,159,62,1)"},"error_y":{"color":"rgba(224,159,62,1)"},"error_x":{"color":"rgba(224,159,62,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+            <div id="grafico-producao">
+              <div id="htmlwidget-785b71d317166b77c4cb" style="width:100%;height:320px;" class="plotly html-widget"></div>
+              <script type="application/json" data-for="htmlwidget-785b71d317166b77c4cb">{"x":{"visdat":{"2ce14c35f7d5":["function () ","plotlyVisDat"]},"cur_data":"2ce14c35f7d5","attrs":{"2ce14c35f7d5":{"x":{},"y":{},"hovertemplate":"%{x}: %{y}<extra>%{fullData.name}<\/extra>","color":{},"colors":["#1e7a3c","#e09f3e"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":320,"margin":{"b":40,"l":60,"t":10,"r":10},"barmode":"stack","xaxis":{"domain":[0,1],"automargin":true,"title":"","type":"category","categoryorder":"array","categoryarray":["2021","2022","2023","2024","2025","2026"]},"yaxis":{"domain":[0,1],"automargin":true,"title":"Produções"},"legend":{"orientation":"h","y":1.1499999999999999},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"locale":"pt-BR","displayModeBar":false},"data":[{"x":["2021","2022","2023","2024","2025","2026"],"y":[86,64,65,76,98,19],"hovertemplate":["%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>"],"type":"bar","name":"Bibliográfica","marker":{"color":"rgba(30,122,60,1)","line":{"color":"rgba(30,122,60,1)"}},"textfont":{"color":"rgba(30,122,60,1)"},"error_y":{"color":"rgba(30,122,60,1)"},"error_x":{"color":"rgba(30,122,60,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2021","2022","2023","2024","2025","2026"],"y":[68,75,97,89,50,10],"hovertemplate":["%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>","%{x}: %{y}<extra>%{fullData.name}<\/extra>"],"type":"bar","name":"Técnica","marker":{"color":"rgba(224,159,62,1)","line":{"color":"rgba(224,159,62,1)"}},"textfont":{"color":"rgba(224,159,62,1)"},"error_y":{"color":"rgba(224,159,62,1)"},"error_x":{"color":"rgba(224,159,62,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+            </div>
           </div>
           <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
         </div>
@@ -867,6 +902,75 @@
         </div>
       </div>
     </div>
+    <script type="application/json" id="dados-periodo">{"anos":[2021,2022,2023,2024,2025,2026],"producao":{"ano":[2021,2022,2023,2024,2025,2026],"artigos":[43,37,29,31,26,10],"bibliografica":[86,64,65,76,98,19],"tecnica":[68,75,97,89,50,10]},"dissertacoes":{"ano":[2021,2022,2023,2024,2025,2026],"n":[0,0,0,1,10,10]},"projetos":{"inicio":[2020,2018,2015,2013,2014,2014,2016,2020,2021,2020,2024,2023,2021,2013,2009,2014,2023,2021,2015,2015,2014,2012,2022,2000,2012,2006,2018,2021,2019,2017,2018,2015,2012,2011,2022,2012,2022,2014,2026,2019,2019,2013,2009,2002,2013,2025,2017,2013,2016,2024,2016,2015,2023,2017,2019,2009,2006,2001,2016,2023,2013,2015,2012,2009,2017,2020,2012,2024,2022,2023,2020,2023,2019,2023,2022,2020,2023,2009,2019,2015,2013,2015,2023,2017,2016,2014,2020,2021,2007,2023,2013,2011,2014,2018,2025,2019,2020,2019,2018,2023,2014,2020,2005,2019,2016,2016,2015,2014,2014,2012,2013,2014,2006,2002,2008,2009,2005,2000,2021,2011,2023,2016,2013,2018,2020,2023,2024,2014,2024,2021,2023,2019,1996,2024,2023,2025,2014,2012,2025,2019,2020,2007,2008,2020,2000,2014,2020,2014,2019,2014,2006,2016,2018,2022,2006,2005,2021,1999,2020,2023,2012,2012,2014,2009,2011,2014,2019,2017,2024,2026,2009,2022,2018,2007,2016,2004,2018,2009,2018,2010,2016,2018,2021,2010,2024,2005,2020,2021,2014,2026,2019,2013,2017,2006,2021,2016,2014,2023,2020,2018,2021,2019,2019,2017,2019,2020,2011,2000,2023,2025,2012,2011,2022,2023,2012,2005,2023,2012,2012,2000,2002,2012,2025,2020,2011,2014,2017,2006,2010,2015,2021,2022,2020,2011,2023,2016,2021,2019,2018,2018,2018,2020,2008,2017,2014,2018,2012,2023,2014,2016,2024,2020,1999,2021],"fim":[2021,2019,2016,2015,2018,2022,null,2024,2025,2023,null,null,null,2014,2013,null,null,2024,2017,2016,null,2016,null,2013,2015,2010,2019,2022,null,2019,2022,null,2015,2013,null,2015,2025,2015,null,2021,null,2018,2013,2004,2015,null,2023,null,2018,null,2017,2016,null,2018,2024,2013,2010,2009,null,2023,2015,2016,2018,2014,2020,2022,2014,null,2025,2025,2023,null,2020,null,2023,2021,null,null,2020,2016,2015,2016,2025,2018,2017,2015,2023,2022,2010,2025,2016,2016,2016,null,null,null,null,null,2024,null,null,null,2009,null,2018,2022,null,null,2015,null,2015,null,null,2008,2012,2014,2009,2004,2024,null,2024,2018,2018,null,null,2024,2025,null,null,null,null,null,1997,null,null,null,2016,2014,null,null,2021,null,2010,2024,2019,null,2022,2015,null,2016,2008,2020,2020,2023,2014,2009,null,2000,2025,null,2013,2013,2015,2011,2013,2016,2020,2018,2025,null,2018,null,null,null,2018,2008,2019,null,2020,2012,null,2019,null,2016,null,2010,2022,null,2018,null,null,2017,2018,2011,2024,2020,null,null,null,null,2022,2019,2021,2023,2021,2022,2014,2010,null,null,null,2012,2022,null,2013,2009,2023,2014,2014,2010,2008,2015,null,2023,2017,2018,2018,2010,2013,2016,2022,2023,2021,2015,2025,2017,2023,2020,2023,null,null,2021,2014,2017,2015,2021,2017,2023,null,2017,null,null,2004,null]},"ano_parcial":2026}</script>
+    <script>
+(function () {
+  var D = JSON.parse(document.getElementById('dados-periodo').textContent);
+  var A = D.anos, min = A[0], max = A[A.length - 1];
+  var selDe = document.getElementById('periodo-de'), selAte = document.getElementById('periodo-ate');
+  if (!selDe || !selAte) return;
+  var fmt = function (n) { return n.toLocaleString('pt-BR'); };
+  var soma = function (col, anos, de, ate) {
+    var s = 0; for (var i = 0; i < anos.length; i++) if (anos[i] >= de && anos[i] <= ate) s += col[i]; return s;
+  };
+  var definir = function (id, valor, rotulo) {
+    var el = document.querySelector('[data-indicador="' + id + '"]'); if (!el) return;
+    el.querySelector('.num').textContent = fmt(valor);
+    if (rotulo) el.querySelector('.rot').textContent = rotulo;
+  };
+  function grafico(de, ate) {
+    var el = document.querySelector('#grafico-producao .plotly.html-widget');
+    if (!el || !el.data || !window.Plotly) return false;
+    var anos = [], bib = [], tec = [];
+    for (var i = 0; i < A.length; i++) if (A[i] >= de && A[i] <= ate) {
+      anos.push(String(A[i])); bib.push(D.producao.bibliografica[i]); tec.push(D.producao.tecnica[i]);
+    }
+    var serie = { 'Bibliográfica': bib, 'Técnica': tec };
+    el.data.forEach(function (tr, k) {
+      if (serie[tr.name]) Plotly.restyle(el, { x: [anos], y: [serie[tr.name]] }, [k]);
+    });
+    Plotly.relayout(el, { 'xaxis.type': 'category', 'xaxis.categoryarray': anos });
+    return true;
+  }
+  function aplicar(de, ate, atualizarEndereco) {
+    de = Math.max(min, Math.min(max, de)); ate = Math.max(min, Math.min(max, ate));
+    if (de > ate) { var t = de; de = ate; ate = t; }
+    selDe.value = de; selAte.value = ate;
+    var todo = de === min && ate === max;
+    var P = D.producao, Q = D.dissertacoes, pj = D.projetos, nProj = 0;
+    for (var i = 0; i < pj.inicio.length; i++) {
+      var ini = pj.inicio[i], fim = pj.fim[i];
+      if (todo ? fim === null : (ini !== null && ini <= ate && (fim === null || fim >= de))) nProj++;
+    }
+    var periodo = de === ate ? String(de) : de + '–' + ate;
+    definir('artigos', soma(P.artigos, P.ano, de, ate));
+    definir('tecnica', soma(P.tecnica, P.ano, de, ate));
+    definir('dissertacoes', soma(Q.n, Q.ano, de, ate));
+    definir('projetos', nProj, todo ? 'Projetos em andamento' : 'Projetos ativos em ' + periodo);
+    var txt = 'Mostrando ' + periodo;
+    if (D.ano_parcial !== null && D.ano_parcial >= de && D.ano_parcial <= ate)
+      txt += ' · ' + D.ano_parcial + ' ainda em curso (dados parciais)';
+    document.getElementById('periodo-resumo').textContent = txt;
+    document.querySelectorAll('.filtro-periodo [data-de]').forEach(function (b) {
+      var ativo = +b.dataset.de === de && +b.dataset.ate === ate;
+      b.classList.toggle('active', ativo); b.setAttribute('aria-pressed', ativo);
+    });
+    if (!grafico(de, ate)) window.addEventListener('load', function () { grafico(de, ate); }, { once: true });
+    if (atualizarEndereco) history.replaceState(null, '', todo ? location.pathname + location.search : '#periodo=' + de + '-' + ate);
+  }
+  var lerEndereco = function () {
+    var m = /periodo=(\d{4})(?:-(\d{4}))?/.exec(location.hash);
+    return m ? [+m[1], +(m[2] || m[1])] : [min, max];
+  };
+  selDe.addEventListener('change', function () { aplicar(+selDe.value, +selAte.value, true); });
+  selAte.addEventListener('change', function () { aplicar(+selDe.value, +selAte.value, true); });
+  document.querySelectorAll('.filtro-periodo [data-de]').forEach(function (b) {
+    b.addEventListener('click', function () { aplicar(+b.dataset.de, +b.dataset.ate, true); });
+  });
+  window.addEventListener('hashchange', function () { var p = lerEndereco(); aplicar(p[0], p[1], false); });
+  var p0 = lerEndereco(); aplicar(p0[0], p0[1], false);
+})();
+</script>
     <footer class="rodape border-top mt-5">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div class="d-flex align-items-center gap-2">
@@ -878,7 +982,7 @@
             Instituto Federal do Rio de Janeiro (IFRJ)
           </span>
         </div>
-        <span>Dados do Currículo Lattes (CNPq), gerados em 18/12/2026. Confira sempre na fonte.</span>
+        <span>Dados do Currículo Lattes (CNPq), gerados em 20/12/2026. Confira sempre na fonte.</span>
         <div class="referencias mt-3">
           <div class="fw-semibold mb-1">Referências</div>
           <p class="mb-1">

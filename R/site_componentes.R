@@ -53,6 +53,8 @@ tema_site <- function(cfg) {
       .stat .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none; font-size: 1.1rem; }
       .stat .num { font-size: 1.75rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
       .stat .rot { font-size: .82rem; color: #5f6b66; margin-top: .2rem; }
+      .filtro-periodo { border-color: #e6ece8; }
+      .filtro-periodo .btn.active { color: #fff; }
 
       /* Páginas com seções */
       .indice { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; border-color: #e6ece8; }
@@ -166,8 +168,8 @@ hero <- function(titulo, subtitulo = NULL, icon = NULL) {
     div(h1(titulo), if (!is.null(subtitulo)) p(subtitulo)))
 }
 
-stat <- function(valor, rotulo, ic, cor) {
-  div(class = "stat",
+stat <- function(valor, rotulo, ic, cor, id = NULL) {
+  div(class = "stat", `data-indicador` = id,
     div(class = "ic", style = sprintf("background:%s1a;color:%s;", cor, cor), icone(ic)),
     div(div(class = "num", format(valor, big.mark = ".")), div(class = "rot", rotulo)))
 }
